@@ -1,0 +1,11 @@
+{
+  "name": "ethadvance",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build": "solcjs --base-path . --include-path node_modules --abi --bin -o build ethadvance.sol"
+  },
+  "devDependencies": {
+    "solc": "0.8.30"
+  }
+}
