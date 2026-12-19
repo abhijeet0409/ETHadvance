@@ -86,3 +86,15 @@ Abhijeet
 ## License
 
 This project is licensed under the MIT License - see the LICENSE.md file for details
+
+## Compile locally
+
+This repository contains a car rental demonstration. Use Node.js 20 or newer:
+
+```sh
+npm ci
+npm run build
+```
+
+The compiler writes contract ABIs and bytecode to the ignored `build/` directory.
+Only the renter can return a rented car. This is a compile-only check; it does not deploy or transact on a blockchain.

@@ -12,6 +12,7 @@ contract CarRentalSystem {
     }
 
     mapping(uint256 => Car) public cars;
+    mapping(uint256 => address) private renters;
 
     modifier onlyOwner() {
         require(msg.sender == owner, "Only the contract owner can perform this action");
@@ -41,17 +42,20 @@ contract CarRentalSystem {
         require(cars[_id].id != 0, "Car with this ID does not exist");
         require(cars[_id].available, "Car is not available for rent");
 
+        renters[_id] = msg.sender;
         cars[_id].available = false;
         totalAvailableCars -= 1;
 
         // Assert the car is marked as unavailable and totalAvailableCars is updated
         assert(!cars[_id].available);
-        assert(totalAvailableCars >= 0);
     }
 
     function returnCar(uint256 _id) public {
         require(cars[_id].id != 0, "Car with this ID does not exist");
         require(!cars[_id].available, "Car is already available");
+        require(renters[_id] == msg.sender, "Only the renter can return the car");
+
+        delete renters[_id];
 
         cars[_id].available = true;
         totalAvailableCars += 1;
